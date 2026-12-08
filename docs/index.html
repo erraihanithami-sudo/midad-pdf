@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِداد PDF — قارئ ومحرّر PDF عربي مجاني</title>
+<meta name="description" content="مِداد PDF: برنامج عربي مجاني ومفتوح المصدر لقراءة ملفات PDF وتحريرها، مع تعرّف ضوئي على الحروف العربية ومكتبة ذكية وإزالة العلامات المائية.">
+<meta property="og:title" content="مِداد PDF — قارئ ومحرّر PDF عربي مجاني">
+<meta property="og:description" content="قراءة، تحرير، توقيع، OCR عربي، تحويل، ومكتبة ذكية… في برنامج واحد مجاني.">
+<meta property="og:image" content="assets/scene.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --teal: #062b28; --teal2: #0b3b37; --gold: #d9a24a; --gold2: #f3cd7a; --ivory: #f6ecd6; --ink: #1d2b2a; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; font-family: "Tajawal", system-ui, sans-serif; color: var(--ink); background: #fbf8f1; line-height: 1.7; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+.zellige { background-color: var(--teal); background-image:
+  radial-gradient(circle at 50% 50%, transparent 0 17px, rgba(217,162,74,.10) 18px 19px, transparent 20px),
+  linear-gradient(45deg, transparent 47%, rgba(217,162,74,.08) 48% 52%, transparent 53%),
+  linear-gradient(-45deg, transparent 47%, rgba(217,162,74,.08) 48% 52%, transparent 53%);
+  background-size: 64px 64px; }
+header.hero { color: var(--ivory); padding: 26px 0 70px; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 46px; height: 46px; }
+.brand span { font-family: "El Messiri", serif; font-weight: 700; font-size: 22px; color: var(--gold2); }
+.nav a.btn-ghost { text-decoration: none; border: 1.5px solid var(--gold); color: var(--gold2); border-radius: 30px; padding: 8px 20px; font-weight: 700; }
+.nav a.btn-ghost:hover { background: rgba(243,205,122,.12); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 46px; align-items: center; margin-top: 46px; }
+.hero h1 { margin: 0; font-family: "Aref Ruqaa", serif; font-size: clamp(64px, 9vw, 104px); line-height: 1.05; color: var(--gold2); font-weight: 700; }
+.hero h1 small { font-family: "El Messiri", serif; font-size: .32em; vertical-align: middle; color: var(--teal); background: var(--gold); border-radius: 10px; padding: 0 14px; margin-right: 10px; }
+.hero .lead { font-size: clamp(19px, 2.2vw, 23px); color: #efe4c8; margin: 14px 0 26px; max-width: 34ch; }
+.cta { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, var(--gold2), #b8782a); color: var(--teal); text-decoration: none; font-weight: 800; font-size: 19px; padding: 15px 34px; border-radius: 40px; border: 0; cursor: pointer; font-family: inherit; }
+.cta:hover { filter: brightness(1.05); }
+.cta svg { width: 22px; height: 22px; }
+.badges { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 22px; color: #d9c9a2; font-size: 15.5px; }
+.badges span::before { content: "◆"; color: var(--gold); margin-left: 8px; font-size: 11px; }
+.hero-img { border-radius: 26px; overflow: hidden; border: 2px solid #b8862f; box-shadow: 0 24px 60px rgba(0,0,0,.35); aspect-ratio: 1 / 1; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+section { padding: 70px 0; }
+.sec-title { text-align: center; margin: 0 0 8px; font-family: "El Messiri", serif; font-size: clamp(28px, 3.6vw, 40px); color: var(--teal2); }
+.sec-sub { text-align: center; margin: 0 auto 38px; color: #5f6b66; max-width: 60ch; font-size: 18px; }
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.f { background: #fff; border: 1px solid #ece2cb; border-radius: 20px; padding: 22px; }
+.f .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--teal); display: grid; place-items: center; margin-bottom: 12px; }
+.f .ic svg { width: 25px; height: 25px; stroke: var(--gold2); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.f h3 { margin: 0 0 4px; font-family: "El Messiri", serif; font-size: 21px; color: var(--teal2); }
+.f p { margin: 0; color: #4b5753; font-size: 16.5px; }
+#download { color: var(--ivory); }
+.dl-card { max-width: 640px; margin: 0 auto; background: rgba(4,32,30,.72); border: 1.5px solid #b8862f; border-radius: 28px; padding: 36px 34px; text-align: center; backdrop-filter: blur(2px); }
+.dl-card h2 { margin: 0; font-family: "El Messiri", serif; font-size: clamp(28px, 3.4vw, 38px); color: var(--gold2); }
+.dl-card .why { margin: 10px auto 22px; color: #e9dcbd; font-size: 17.5px; max-width: 46ch; }
+.why b { color: var(--gold2); }
+form { display: flex; flex-direction: column; gap: 14px; text-align: right; }
+label.lbl { font-weight: 700; font-size: 16px; color: #f1e6cc; }
+.row { display: flex; gap: 10px; }
+input[type=email] { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 14px 18px; border-radius: 16px; border: 1.5px solid #8c7444; background: #fffdf8; color: var(--ink); direction: ltr; text-align: left; }
+input[type=email]:focus { outline: 3px solid rgba(243,205,122,.55); border-color: var(--gold); }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; color: #e3d5b3; cursor: pointer; }
+.consent input { width: 20px; height: 20px; margin-top: 4px; accent-color: var(--gold); flex: none; }
+.hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; }
+.err { color: #ffb4a6; font-size: 15px; min-height: 1.2em; margin: 0; }
+.privacy { margin-top: 18px; font-size: 14.5px; color: #cdbf9c; border-top: 1px solid rgba(217,162,74,.35); padding-top: 14px; text-align: right; }
+.privacy ul { margin: 6px 0 0; padding-right: 20px; }
+.done { display: none; }
+.done.show { display: block; }
+.done .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; margin: 0 auto 14px; }
+.done .ok svg { width: 34px; height: 34px; stroke: var(--teal); stroke-width: 2.6; fill: none; }
+.done p { color: #e9dcbd; font-size: 17px; }
+.small-links { margin-top: 14px; font-size: 15px; color: #cdbf9c; }
+.small-links a { color: var(--gold2); }
+footer { background: var(--teal); color: #cdbf9c; padding: 26px 0; font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+footer a { color: var(--gold2); text-decoration: none; }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-img { max-width: 460px; margin: 0 auto; }
+  .features { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .features { grid-template-columns: 1fr; }
+  .row { flex-direction: column; }
+  .dl-card { padding: 28px 20px; }
+  .nav a.btn-ghost { padding: 7px 14px; font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero zellige">
+<div class="wrap">
+<nav class="nav">
+<a class="brand" href="#"><img src="assets/logo-light.png" alt=""><span>مِداد PDF</span></a>
+<a class="btn-ghost" href="#download">التحميل المجاني</a>
+</nav>
+<div class="hero-grid">
+<div>
+<h1>مِداد<small>PDF</small></h1>
+<p class="lead">قارئ ومحرّر ملفات PDF عربيّ احترافيّ لسطح المكتب: اقرأ، ظلّل، وقّع، حوّل الممسوح إلى نص… في برنامج واحد مجاني.</p>
+<a class="cta" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>حمّل البرنامج مجاناً</a>
+<div class="badges"><span>مجاني ومفتوح المصدر</span><span>Windows 10 و 11</span><span>العربية · Français · English</span><span>يعمل دون إنترنت</span></div>
+</div>
+<div class="hero-img"><img src="assets/scene.png" alt="باحث في مكتبة عربية أمام حاسوبه ومحبرته"></div>
+</div>
+</div>
+</header>
+
+<section>
+<div class="wrap">
+<h2 class="sec-title">كل ما تحتاجه مع ملفات PDF</h2>
+<p class="sec-sub">صُمّم للباحثين والطلبة والأساتذة والإداريين، والعربية فيه أولاً.</p>
+<div class="features">
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/></svg></div><h3>التعرّف الضوئي العربي</h3><p>حوّل الكتب والوثائق الممسوحة إلى نص عربي قابل للبحث، أو إلى Word.</p></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l-4 4v3h3l4-4M14 4l6 6-7 7-6-6zM4 21h16"/></svg></div><h3>تظليل وتعليقات</h3><p>ظلّل وسطّر حتى في الكتب المصوّرة، وأضف ملاحظات تظهر عند مرور الفأرة.</p></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1 5 3 5 3-4 5-4 2 2 4 2M3 21h18"/></svg></div><h3>التوقيع والختم</h3><p>وقّع بخط يدك، وأضف الأختام والصور، وحرّكها وغيّر حجمها بالفأرة.</p></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM15 5l3.5-1 3 15.5-3.5 1z"/></svg></div><h3>مكتبتي والبحث في الكتب</h3><p>تنظيم كتبك في فئات، وبحث في نصوصها كلها دون اعتبار للتشكيل والهمزات.</p></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11zM4 4l16 16"/></svg></div><h3>إزالة العلامة المائية</h3><p>احذف علامات مثل «مؤقتة» من كشوف النقط، ولعدة ملفات دفعة واحدة.</p></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><h3>تحويل وتنظيم</h3><p>Word وExcel والصور من PDF وإليه، ودمج وتقسيم وضغط وترقيم وحماية.</p></div>
+</div>
+</div>
+</section>
+
+<section id="download" class="zellige">
+<div class="wrap">
+<div class="dl-card">
+
+<div id="gate">
+<h2>حمّل مِداد PDF مجاناً</h2>
+<p class="why">أدخل بريدك الإلكتروني ليظهر رابط التحميل. <b>نطلب بريدك فقط لنُعلمك بالتحديثات الجديدة للبرنامج</b>، لا إعلانات ولا رسائل مزعجة.</p>
+<form id="f" novalidate>
+<label class="lbl" for="email">بريدك الإلكتروني</label>
+<div class="row">
+<input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
+<button class="cta" type="submit" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>أظهِر رابط التحميل</button>
+</div>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="consent"><input type="checkbox" id="consent"><span>أوافق على تلقّي رسائل تخبرني بتحديثات مِداد PDF، ويمكنني إلغاء الاشتراك في أي وقت.</span></label>
+<p class="err" id="err" role="alert"></p>
+</form>
+<div class="privacy">
+<b>بريدك في أمان:</b>
+<ul>
+<li>يُستعمل فقط لإرسال أخبار الإصدارات الجديدة والتحسينات.</li>
+<li>لا نبيعه ولا نشاركه مع أي جهة.</li>
+<li>يمكنك طلب حذفه في أي وقت عبر الرد على أي رسالة منا، أو من رابط إلغاء الاشتراك.</li>
+</ul>
+</div>
+</div>
+
+<div id="done" class="done" aria-live="polite">
+<div class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2>شكراً لك!</h2>
+<p>سنراسلك عند صدور كل تحديث جديد. هذا رابط التحميل:</p>
+<a class="cta" id="dl" href="#" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>تحميل MidadPDF-Setup.exe</a>
+<p class="small-links">لـ Windows 10 و 11 · <a id="guide" href="#">دليل الاستعمال (PDF)</a></p>
+<p class="small-links">إذا ظهر تحذير «Windows protected your PC» فاضغط <b>More info</b> ثم <b>Run anyway</b>: البرنامج جديد وغير موقَّع رقمياً.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<span>© 2026 مِداد PDF — تصميم وتطوير: التهامي الريحاني</span>
+<span>برنامج مفتوح المصدر برخصة <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">GNU AGPL-3.0</a> · <a href="https://github.com/erraihanithami-sudo/midad-pdf" rel="noopener">الشيفرة المصدرية</a></span>
+</div>
+</footer>
+
+<script>
+/* ======================= الإعدادات ======================= */
+// 1) رابط تطبيق Google Apps Script الذي يحفظ البريد في جدول Google (انظر SETUP-ar.md)
+const SCRIPT_URL   = "https://script.google.com/macros/s/AKfycbwVojYxL7sDgtaO8hlo6N28IKelecXIRGvgwEkaaNeTqJdCHB431AcQZOz8bsOqzfU/exec";
+// 2) رابط التحميل: صفحة آخر إصدار على GitHub (أو رابط الملف مباشرة)
+const DOWNLOAD_URL = "https://github.com/erraihanithami-sudo/midad-pdf/releases/latest";
+// 3) رابط دليل الاستعمال
+const GUIDE_URL    = "MidadPDF-Guide.pdf";
+/* ========================================================= */
+
+const $ = (id) => document.getElementById(id);
+$("dl").href = DOWNLOAD_URL;
+$("guide").href = GUIDE_URL;
+
+function showDone() {
+  $("gate").style.display = "none";
+  $("done").classList.add("show");
+}
+
+// زائر سبق له التسجيل من هذا المتصفح: يظهر الرابط مباشرة
+try { if (localStorage.getItem("midad_subscribed") === "1") showDone(); } catch (e) {}
+
+$("f").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const email = $("email").value.trim();
+  $("err").textContent = "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("err").textContent = "اكتب بريداً إلكترونياً صحيحاً."; $("email").focus(); return; }
+  if (!$("consent").checked) { $("err").textContent = "يرجى الموافقة على تلقّي رسائل التحديثات ليظهر الرابط."; return; }
+  if ($("website").value) { showDone(); return; }   // روبوت: لا نحفظ شيئاً
+
+  const btn = $("go");
+  btn.disabled = true; btn.style.opacity = .7;
+  const body = new URLSearchParams({ email, consent: "yes", lang: navigator.language || "", source: location.hostname || "local" });
+  try {
+    if (SCRIPT_URL.startsWith("https://")) {
+      try {
+        await fetch(SCRIPT_URL, { method: "POST", body });
+      } catch (e) {
+        // بعض المتصفحات تمنع قراءة الرد؛ نرسل الطلب دون انتظار القراءة
+        await fetch(SCRIPT_URL, { method: "POST", body, mode: "no-cors" });
+      }
+    } else {
+      console.warn("لم يُضبط SCRIPT_URL بعد: البريد لم يُحفظ.");
+    }
+  } catch (e) {
+    console.warn("تعذّر حفظ البريد:", e);
+  }
+  try { localStorage.setItem("midad_subscribed", "1"); } catch (e) {}
+  showDone();
+});
+</script>
+</body>
+</html>
